@@ -100,11 +100,18 @@ test('the full camera menu scrolls to its last action in short landscape viewpor
 test('opaque top strip stays above translucent sheet scrims in the safe area', async ({ page }) => {
   await page.goto('/');
   await page.locator('.app').evaluate(app => (app as HTMLElement).style.setProperty('--safe-area-top', '62px'));
-  const topmost = () => page.evaluate(() => document.elementFromPoint(195, 30)?.className);
-  await expect(page.locator('.top-inset')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
-  expect(await topmost()).toBe('top-inset');
+  const strip = page.locator('.top-inset');
+  await expect(strip).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(strip).toHaveCSS('position', 'fixed');
+  expect(await strip.boundingBox()).toMatchObject({ x: 0, y: 0, width: 390, height: 62 });
   await page.getByRole('button', { name: '메뉴', exact: true }).click();
   await page.getByRole('button', { name: '라이선스', exact: true }).click();
   await expect(page.locator('.sheet-back')).toBeVisible();
-  expect(await topmost()).toBe('top-inset');
+  // elementFromPoint skips pointer-events:none, so compare stacking order directly.
+  const layers = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.app *')]
+    .filter(e => getComputedStyle(e).position === 'fixed')
+    .map(e => ({ name: e.className, z: Number(getComputedStyle(e).zIndex) || 0 })));
+  const stripZ = layers.find(l => l.name === 'top-inset')!.z;
+  expect(layers.some(l => l.name === 'sheet-back')).toBe(true);
+  for (const l of layers) if (l.name !== 'top-inset') expect(l.z, l.name).toBeLessThan(stripZ);
 });
