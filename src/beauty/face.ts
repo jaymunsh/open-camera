@@ -517,4 +517,3 @@ export function buildWarpPairs(faces: FaceTrack[], p: WarpParams): Float32Array 
   return new Float32Array(pairs);
 }
 
-export const WARP_MAXOFF = MAXOFF;

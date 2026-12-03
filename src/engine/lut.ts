@@ -447,12 +447,6 @@ export function parseHaldPng(src: CanvasImageSource, layout: 'linear' | 'tiled' 
   return { size: HALD_N, data };
 }
 
-export async function loadLutFile(file: File): Promise<LutData> {
-  if (/\.cube$/i.test(file.name)) return parseCube(await file.text());
-  const bmp = await createImageBitmap(file);
-  return parseHaldPng(bmp);
-}
-
 const CUSTOM_KEY = 'oc-custom';
 const customCache = new Map<string, Promise<LutData>>();
 
