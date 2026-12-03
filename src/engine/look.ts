@@ -4,7 +4,6 @@ import type { FxSpec } from './types';
 import type { ResolvedFilmQuality } from './filmQuality';
 
 export interface RenderLook { lens: LensMode; lensAmount: number; gentle: boolean; filmQuality?: ResolvedFilmQuality | null }
-export const DEFAULT_LOOK: RenderLook = { lens: 'none', lensAmount: .5, gentle: false };
 export function nonColorSource(settings: Pick<CameraSettings, 'lutId' | 'intensity' | 'nonColorSource'>): NonNullable<CameraSettings['nonColorSource']> {
   return settings.nonColorSource ?? { version: 1, presetId: PRESETS.some(p => p.id === settings.lutId) ? settings.lutId : 'none', intensity: settings.intensity };
 }

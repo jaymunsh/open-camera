@@ -310,6 +310,20 @@ body,
     max(14px, var(--safe-area-left));
 }
 
+/* iOS 26+ picks the top bar's tint from the topmost fixed element touching the top edge.
+   Sheets and modals put translucent scrims there, which iOS turns into a blur, so this
+   opaque strip sits above every layer (max 60) and keeps the status bar area solid. */
+.top-inset {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--safe-area-top);
+  background: #000;
+  z-index: 70;
+  pointer-events: none;
+}
+
 .logo {
   font-weight: 800;
   font-size: 20px;

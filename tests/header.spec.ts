@@ -96,3 +96,15 @@ test('the full camera menu scrolls to its last action in short landscape viewpor
   await page.getByRole('button', { name: '라이선스', exact: true }).click();
   await expect(page.locator('.sheet-back')).toBeVisible();
 });
+
+test('opaque top strip stays above translucent sheet scrims in the safe area', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.app').evaluate(app => (app as HTMLElement).style.setProperty('--safe-area-top', '62px'));
+  const topmost = () => page.evaluate(() => document.elementFromPoint(195, 30)?.className);
+  await expect(page.locator('.top-inset')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  expect(await topmost()).toBe('top-inset');
+  await page.getByRole('button', { name: '메뉴', exact: true }).click();
+  await page.getByRole('button', { name: '라이선스', exact: true }).click();
+  await expect(page.locator('.sheet-back')).toBeVisible();
+  expect(await topmost()).toBe('top-inset');
+});

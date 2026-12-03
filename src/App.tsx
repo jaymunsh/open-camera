@@ -1305,6 +1305,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <div className="top-inset" aria-hidden="true" />
       <header className="app-header">
         <span className={`filter-name${pendingLut ? ' pending' : ''}`}>
           {customs.find((c) => c.id === lutId)?.name ?? PRESETS.find((p) => p.id === lutId)?.label ?? signatureFilm(lutId)?.label}
